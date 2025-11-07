@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -17,8 +18,7 @@ How would you explain to a budding developer what the drawbacks of using factory
 
 ## Response 1
 
-
----
+The main drawback of using factory functions is that it **wastes memory**. For example, when you have a factory function and create instances of the object, you are storing a new copy of every method in every **instance**. This leads to a lot of memory utilization. If you instead use a class, all the methods are stored once in the shared `Class.prototype` object. This means that every instance of the class will have access to the prototype object `Class.prototype`.
 
 ## Prompt 2
 
@@ -26,8 +26,7 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 2
 
-
----
+The key factors I would consider for making a property or method private is **encapsulation**. This would prevent unwanted **external modification** of our data and ensure that the data is only modified by authorized methods within the class. For instance, if I create a `User` class, sensitive data such as `#password`, or `#socialSecurity` need to be private, as they are user delicate data and must be protected.
 
 ## Prompt 3
 
@@ -35,7 +34,9 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 3
 
----
+I should make a static property/method when they relate to the class itself not the individual instances.
+
+For example, If I have a `Car` class, besides the public data, I would need a static property such as `Car.carCount` keeping track of all the Car instances created and a static method `Car.getCarCount()` that returns the static `Car.carCount` of all instances of the `Car` class.
 
 ## Prompt 4
 
@@ -56,3 +57,19 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+The mistake lies in the `listSecrets()` method. It's returning the **reference** to the private array `#secrets`. This property is not **encapsulated** and could be modified outside of the class without using the method to do so. The data could be modified from outside using `.pop()` or `.push()` for instance.
+
+To fix this, we can return a copy of the array instead using the spread operator `[...this.#secrets]`. This way, we return the data from the array `#secrets` and not its reference.
+
+```js
+class Vault {
+  #secrets = [];
+  addSecret(newSecret) {
+    this.#secrets.push(newSecret);
+  }
+  listSecrets() {
+    return [...this.#secrets];
+  }
+}
+```

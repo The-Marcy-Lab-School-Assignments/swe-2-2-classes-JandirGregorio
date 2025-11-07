@@ -28,7 +28,7 @@ Be mindful of your AI usage on assignments. AI can be a great tool to help your 
 
 ### Be Okay With Being "Provisionally Complete"
 
-At Marcy, we will deem an assignment as "complete" if the solution passes at least **75%** of the automated tests. 
+At Marcy, we will deem an assignment as "complete" if the solution passes at least **75%** of the automated tests.
 
 However, we know many of you will feel the urge to hold off on submitting until your assignment feels 100% perfect. That drive for excellence is an asset!
 
@@ -102,16 +102,19 @@ Identify what the mistake is, explain why it is a problem, and suggest a way to 
 
 Create a class `Rectangle`.
 
-The `Rectangle()` constructor accepts two parameters: 
+The `Rectangle()` constructor accepts two parameters:
+
 - `length` (number)
 - `width` (string)
 
 Instance methods:
-- `getArea` — returns the area of the rectangle (length * width)
+
+- `getArea` — returns the area of the rectangle (length \* width)
 - `getPerimeter` — returns the perimeter of the rectangle (sum of all four sides)
 - `isSquare` — returns `true` if the rectangle is a square, `false` if not
 
 Example Usage:
+
 ```js
 const myShape = new Rectangle(10, 5); // length = 10, width = 5
 console.log(myShape.getArea()); // 50
@@ -131,30 +134,35 @@ console.log(myShape.isSquare()); // true
 Create a class `Vehicle`.
 
 The `Vehicle()` constructor accepts two parameters:
+
 - `type` (string)
 - `capacity` (number)
 
 The `Vehicle()` constructor also accepts a third optional parameter:
+
 - `color` (initialize to `"black"`)
 
 Default instance properties:
+
 - `passengers` (initialize to an empty array)
 
 Instance methods:
+
 - `paint(color)` — updates the vehicle's color and returns the new color.
 - `addPassenger(passenger)` — adds a passenger to the vehicle and returns the number of passengers. If the capacity is full, do not add the passenger and instead return `-1`;
 
 Example Usage:
+
 ```js
-const bus = new Vehicle('School Bus', 48, 'yellow');
+const bus = new Vehicle("School Bus", 48, "yellow");
 console.log(bus.color); // yellow
 
-const motorcycle = new Vehicle('Motorcycle', 2);
+const motorcycle = new Vehicle("Motorcycle", 2);
 console.log(motorcycle.color); // black
 
-console.log(motorcycle.addPassenger('Bonnie')); // 1
-console.log(motorcycle.addPassenger('Clyde')); // 2
-console.log(motorcycle.addPassenger('Toto')); // -1 (not enough capacity, not added)
+console.log(motorcycle.addPassenger("Bonnie")); // 1
+console.log(motorcycle.addPassenger("Clyde")); // 2
+console.log(motorcycle.addPassenger("Toto")); // -1 (not enough capacity, not added)
 
 console.log(motorcycle.passengers); // ['Bonnie', 'Clyde']
 ```
@@ -164,24 +172,25 @@ console.log(motorcycle.passengers); // ['Bonnie', 'Clyde']
 Create a class `PasswordManager` that manages a private password (string).
 
 The `PasswordManager()` constructor accepts one parameter:
+
 - `password` (string)
 
 Instance methods:
+
 - `checkPassword(attempt)` — compares the provided `attempt` with the private password. Returns `true` if they match, `false` otherwise.
 - `setPassword(oldPassword, newPassword)` — compares the provided `oldPassword` with the private password. If they match, updates the private password to the provided `newPassword` and returns `true`. Otherwise, returns `false`.
 
 Example Usage:
 
 ```js
+const myPW = new PasswordManager("abc");
+console.log(myPW.checkPassword("abc")); // true
+console.log(myPW.checkPassword("blah")); // false
 
-const myPW = new PasswordManager('abc');
-console.log(myPW.checkPassword('abc')); // true
-console.log(myPW.checkPassword('blah')); // false
+console.log(myPW.setPassword("blah", "foobar")); // false
+console.log(myPW.setPassword("abc", "foobar")); // true
 
-console.log(myPW.setPassword('blah', 'foobar')); // false
-console.log(myPW.setPassword('abc', 'foobar')); // true
-
-console.log(myPW.checkPassword('foobar')); // true
+console.log(myPW.checkPassword("foobar")); // true
 ```
 
 ### Question 4 — TodoList
@@ -189,9 +198,11 @@ console.log(myPW.checkPassword('foobar')); // true
 Create a class `TodoList` that manages a private array of todo items (strings).
 
 The `TodoList()` constructor accepts one parameter:
+
 - `title` (string)
 
 Instance methods:
+
 - `addItem(description)` — adds a new item to the list of items with the given description and returns the new length of the list.
 - `removeItem(description)` — finds and removes the item from the list that matches the description and returns the removed item. If an item with a matching description is not found, return `null` instead.
 - `getItems()` — returns a copy of the private items array.
@@ -199,16 +210,16 @@ Instance methods:
 Example Usage:
 
 ```js
-const groceryList = new TodoList('groceries');
+const groceryList = new TodoList("groceries");
 console.log(groceryList.getItems()); // []
 
-console.log(groceryList.addItem('bread'));  // 1
-console.log(groceryList.addItem('milk'));   // 2
-console.log(groceryList.addItem('eggs'));   // 3
+console.log(groceryList.addItem("bread")); // 1
+console.log(groceryList.addItem("milk")); // 2
+console.log(groceryList.addItem("eggs")); // 3
 console.log(groceryList.getItems()); // ['bread', 'milk', 'eggs']
 
-console.log(groceryList.removeItem('milk'));   // milk
-console.log(groceryList.removeItem('cheese')); // null
+console.log(groceryList.removeItem("milk")); // milk
+console.log(groceryList.removeItem("cheese")); // null
 console.log(groceryList.getItems()); // ['bread', 'eggs']
 
 // Get a copy of the internal array
@@ -216,7 +227,7 @@ const items = groceryList.getItems();
 items.length = 0;
 
 // The internal array is not affected by the previous statement
-console.log(groceryList.getItems()); // ['bread', 'eggs'] 
+console.log(groceryList.getItems()); // ['bread', 'eggs']
 ```
 
 ### Question 5 - BankAccount
@@ -224,29 +235,33 @@ console.log(groceryList.getItems()); // ['bread', 'eggs']
 Create a class `BankAccount` that manages a private balance (a number). The `BankAccount` class should also keep a private total of the balances across all instances.
 
 The `BankAccount()` constructor accepts two parameters:
+
 - `firstName` (string)
 - `lastName` (string)
 
 The `BankAccount()` constructor also accepts a third optional parameter:
+
 - `balance` (defaults to `0`, sets an initial value for the private balance)
 
 Instance methods:
+
 - `deposit(amount)` — adds the amount to the balance and returns a message of the balance `Your balance is $[new balance].00`
 - `withdraw(amount)` — subtracts the amount from the balance and returns a message of the balance `Your balance is $[new balance].00`. If the given amount to withdraw is greater than the balance, do not subtract the balance and instead return `You do not have enough funds.`
 
 Static methods:
+
 - `getTotalHoldings()` — returns the total balance across all `BankAccount` instances
 
 Example Usage:
 
 ```js
-const account1 = new BankAccount('Alan', 'Turing'); // starts with 0 balance
-const account2 = new BankAccount('Ada', 'Lovelace', 100); // starts with 100 balance
+const account1 = new BankAccount("Alan", "Turing"); // starts with 0 balance
+const account2 = new BankAccount("Ada", "Lovelace", 100); // starts with 100 balance
 
-console.log(account1.deposit(50));    // prints "Your new balance is $50.00"
-console.log(account1.deposit(20.5));  // prints "Your new balance is $70.50"
-console.log(account1.withdraw(10));   // prints "Your new balance is $60.50"
-console.log(account1.withdraw(100));  // prints "You do not have enough funds"
+console.log(account1.deposit(50)); // prints "Your new balance is $50.00"
+console.log(account1.deposit(20.5)); // prints "Your new balance is $70.50"
+console.log(account1.withdraw(10)); // prints "Your new balance is $60.50"
+console.log(account1.withdraw(100)); // prints "You do not have enough funds"
 
 console.log(BankAccount.getTotalHoldings()); // prints 160.50
 ```
